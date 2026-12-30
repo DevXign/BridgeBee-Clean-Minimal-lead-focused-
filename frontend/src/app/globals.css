@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #fafafa;
+  --color-paper-bright: #ffffff;
+  --color-paper-muted: #f2f4f3;
+  --color-line: #e4e7e5;
+  --color-line-strong: #cbd2ce;
+  --color-ink: #0b1210;
+  --color-ink-muted: #4b5551;
+  --color-ink-soft: #66706c;
+  --color-accent: #0f6e4a;
+  --color-accent-hover: #0a5639;
+  --color-accent-tint: #eaf5f0;
+  --color-accent-glow: #1ec284;
+  --color-danger: #b42318;
+
+  --font-serif: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #fafafa;
+    color: #0b1210;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #0b1210;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    color: #0b1210;
+  }
+
+  ::selection {
+    background-color: #0f6e4a;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f6e4a;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle modern tech grid backdrop */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 16, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 16, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.tech-grid-mask {
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 0%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 0%, #000 50%, transparent 100%);
+}
+
+.dark-tech-glow {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(30, 194, 132, 0.16), transparent 46%),
+    radial-gradient(circle at 15% 90%, rgba(15, 110, 74, 0.22), transparent 50%);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #0f6e4a;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary::marker {
+  content: "";
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+.editorial-prose h2,
+.editorial-prose h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.editorial-prose h3 {
+  font-size: 1.35rem;
+}
+.editorial-prose p {
+  margin-bottom: 1.1rem;
+  color: #37413d;
+}
+.editorial-prose ul {
+  margin: 0 0 1.25rem 1.25rem;
+  list-style: disc;
+}
+.editorial-prose li {
+  margin-bottom: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .faq-plus {
+    transition: none;
+  }
+}
